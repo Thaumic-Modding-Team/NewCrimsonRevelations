@@ -6,6 +6,8 @@
 - Fixed trapdoor and ladder position inside the Thaumaturge Tower.
 - Fixed Thaumaturge Tower spawning the villager outside it.
 - Fixed Thaumaturge Tower not spawning its unique villager.
+### Removed
+- Completely removed all eldritch related structures, these have all been moved to an upcoming addon.
 ---
 ## 1.6.0
 ### Added
