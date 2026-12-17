@@ -1,4 +1,12 @@
 # New Crimson Revelations Changelog
+## 1.6.1
+### Changed
+- Updated Thaumaturge Tower structure to resemble how it looked originally.
+### Fixed
+- Fixed trapdoor and ladder position inside the Thaumaturge Tower.
+- Fixed Thaumaturge Tower spawning the villager outside it.
+- Fixed Thaumaturge Tower not spawning its unique villager.
+---
 ## 1.6.0
 ### Added
 - Added Primal Mana Beans to treasure bag, urn, and crate loot tables
