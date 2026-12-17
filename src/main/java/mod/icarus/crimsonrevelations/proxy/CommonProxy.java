@@ -9,12 +9,10 @@ import mod.icarus.crimsonrevelations.entity.EntityCultistArcher;
 import mod.icarus.crimsonrevelations.entity.boss.EntityOvergrownTaintacle;
 import mod.icarus.crimsonrevelations.registry.*;
 import mod.icarus.crimsonrevelations.network.PacketHandler;
-import mod.icarus.crimsonrevelations.world.WorldGenEldritchRuins;
 import mod.icarus.crimsonrevelations.world.village.ThaumaturgeTowerManager;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.common.registry.VillagerRegistry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.api.ThaumcraftApi;
@@ -49,10 +47,6 @@ public class CommonProxy {
         CompatHandlerNCR.init();
         ConfigLists.initLists();
         ModLootTablesNCR.init();
-
-        if (ConfigHandlerNCR.structures.enableEldritchStructures) {
-            GameRegistry.registerWorldGenerator(new WorldGenEldritchRuins(), 0);
-        }
     }
 
     public void postInit() {

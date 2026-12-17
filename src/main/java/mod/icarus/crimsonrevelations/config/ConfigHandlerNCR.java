@@ -354,10 +354,6 @@ public class ConfigHandlerNCR {
     }
 
     public static class StructureSettings {
-        @Config.Name("Enable Eldritch Structures")
-        @Config.Comment("Enables the Overworld eldritch structures added by New Crimson Revelations. [default: true]")
-        @Config.RequiresMcRestart
-        public boolean enableEldritchStructures = true;
     }
 
     public static class TAIntegrationSettings {
