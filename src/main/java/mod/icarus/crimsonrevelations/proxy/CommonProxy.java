@@ -1,5 +1,7 @@
 package mod.icarus.crimsonrevelations.proxy;
 
+import com.invadermonky.thaumicapi.api.ThaumicAPI;
+import com.invadermonky.thaumicapi.api.entity.EnumPortalType;
 import mod.icarus.crimsonrevelations.NewCrimsonRevelations;
 import mod.icarus.crimsonrevelations.casters.foci.*;
 import mod.icarus.crimsonrevelations.compat.CompatHandlerNCR;
@@ -47,6 +49,9 @@ public class CommonProxy {
         CompatHandlerNCR.init();
         ConfigLists.initLists();
         ModLootTablesNCR.init();
+
+        ThaumicAPI.getCultistPortalRegistry().registerSpawn(EnumPortalType.GREATER, EntityCultistArcher.class, 33);
+        ThaumicAPI.getCultistPortalRegistry().registerSpawn(EnumPortalType.LESSER, EntityCultistArcher.class, 33);
     }
 
     public void postInit() {

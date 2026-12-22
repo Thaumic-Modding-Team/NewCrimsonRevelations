@@ -87,8 +87,6 @@ Items that were previously unobtainable or very hard to get in base Thaumcraft c
 Tweaks to Thaumcraft to enhance gameplay. Most of these features should be configurable.
 
 - **Enhanced Crimson Cult Equipment:** Cultists are now decked with better equipment such as Crimson Cult Swords.
-- **Naturally Spawning Furious Zombies:** You can now encounter Furious Zombies on the Overworld's surface in survival!
-- **Portal Spawn Particles:** Ported from Thaumcraft 5, portals that spawn cultists will have particles.
 
 ## 🔁 Thaumic Augmentation Integration
 

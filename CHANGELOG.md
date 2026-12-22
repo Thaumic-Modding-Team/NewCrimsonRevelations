@@ -2,12 +2,15 @@
 ## 1.6.1
 ### Changed
 - Updated Thaumaturge Tower structure to resemble how it looked originally.
+- Portal spawning additions are now handled by ThaumicAPI.
+- Crimson Archers will now spawn from Greater Crimson Portals.
 ### Fixed
 - Fixed trapdoor and ladder position inside the Thaumaturge Tower.
 - Fixed Thaumaturge Tower spawning the villager outside it.
 - Fixed Thaumaturge Tower not spawning its unique villager.
 ### Removed
 - Completely removed all eldritch related structures, these have all been moved to an upcoming addon.
+- Completely removed portal particles, they will be moved to ThaumicAPI.
 ---
 ## 1.6.0
 ### Added
