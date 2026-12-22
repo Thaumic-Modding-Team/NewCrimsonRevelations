@@ -8,6 +8,7 @@
 - Fixed trapdoor and ladder position inside the Thaumaturge Tower.
 - Fixed Thaumaturge Tower spawning the villager outside it.
 - Fixed Thaumaturge Tower not spawning its unique villager.
+- Fixed z-fighting on Cultist Archer armor.
 ### Removed
 - Completely removed all eldritch related structures, these have all been moved to an upcoming addon.
 - Completely removed portal particles, they will be moved to ThaumicAPI.

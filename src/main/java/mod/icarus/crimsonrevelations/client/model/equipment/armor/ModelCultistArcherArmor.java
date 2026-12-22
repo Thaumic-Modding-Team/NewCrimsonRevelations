@@ -1,15 +1,19 @@
 package mod.icarus.crimsonrevelations.client.model.equipment.armor;
 
+import mod.icarus.crimsonrevelations.client.model.ModelCultistArcher;
+import mod.icarus.crimsonrevelations.entity.EntityCultistArcher;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityArmorStand;
-import net.minecraft.util.math.MathHelper;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.client.renderers.models.gear.ModelCustomArmor;
 
 public class ModelCultistArcherArmor extends ModelCustomArmor {
+    private final ModelCultistArcher archerModel = new ModelCultistArcher();
+
     public ModelRenderer GauntletstrapR1;
     public ModelRenderer GauntletstrapR2;
     public ModelRenderer GauntletR;
@@ -71,10 +75,17 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
     private final ModelRenderer ClothBackL2;
     private final ModelRenderer ClothBackL3;
 
+    private final boolean reparentCloth;
+    private final ModelRenderer[] rightFrontCloth;
+    private final ModelRenderer[] leftFrontCloth;
+    private final ModelRenderer[] rightBackCloth;
+    private final ModelRenderer[] leftBackCloth;
+
     public ModelRenderer MbeltB;
 
     public ModelCultistArcherArmor(float modelSize) {
         super(modelSize, 0, 128, 64);
+        this.reparentCloth = modelSize < 1.0F;
         this.textureWidth = 128;
         this.textureHeight = 64;
 
@@ -85,7 +96,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.ShoulderL3 = new ModelRenderer(this, 0, 50);
         this.ShoulderL3.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderL3.addBox(2.299999952316284F, 3.0F, -3.0F, 1, 2, 6, 0.0F);
+        this.ShoulderL3.addBox(2.299999952316284F, 3.0F, -3.0F, 1, 2, 6, 0.05F);
         this.setRotation(ShoulderL3, 0.0F, -0.0F, -0.6457718014717102F);
 
         this.Quiver = new ModelRenderer(this, 85, 18);
@@ -95,11 +106,11 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.Chestplate = new ModelRenderer(this, 16, 25);
         this.Chestplate.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.Chestplate.addBox(-4.0F, 1.0F, -3.0F, 8, 6, 1, 0.0F);
+        this.Chestplate.addBox(-4.0F, 1.0F, -3.0F, 8, 6, 1, 0.03F);
 
         this.ShoulderL2 = new ModelRenderer(this, 0, 58);
         this.ShoulderL2.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderL2.addBox(3.299999952316284F, 3.0F, -2.5F, 1, 1, 5, 0.0F);
+        this.ShoulderL2.addBox(3.299999952316284F, 3.0F, -2.5F, 1, 1, 5, 0.07F);
         this.setRotation(ShoulderL2, 0.0F, -0.0F, -0.6457718014717102F);
 
         this.BackpanelL1 = new ModelRenderer(this, 104, 9);
@@ -109,20 +120,20 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.Helmet1 = new ModelRenderer(this, 2, 1);
         this.Helmet1.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.Helmet1.addBox(-5.5F, -6.0F, -5.5F, 11, 1, 11, 0.0F);
+        this.Helmet1.addBox(-5.5F, -6.0F, -5.5F, 11, 1, 11, 0.05F);
 
         this.Mbelt = new ModelRenderer(this, 16, 55);
         this.Mbelt.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.Mbelt.addBox(-4.0F, 7.0F, -3.0F, 8, 5, 1, 0.0F);
+        this.Mbelt.addBox(-4.0F, 7.0F, -3.0F, 8, 5, 1, 0.01F);
 
         this.MbeltB = new ModelRenderer(this, 16, 55);
-        this.MbeltB.addBox(-4.0F, 7.0F, -4.0F, 8, 5, 1);
+        this.MbeltB.addBox(-4.0F, 7.0F, -4.0F, 8, 5, 1, 0.01F);
         this.MbeltB.setTextureSize(128, 64);
         setRotation(this.MbeltB, 0.0F, 3.141593F, 0.0F);
 
         this.ShoulderR = new ModelRenderer(this, 16, 45);
         this.ShoulderR.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderR.addBox(-3.5F, -2.5F, -2.5F, 5, 5, 5, 0.0F);
+        this.ShoulderR.addBox(-3.5F, -2.5F, -2.5F, 5, 5, 5, 0.03F);
 
         this.GauntletstrapR1 = new ModelRenderer(this, 84, 58);
         this.GauntletstrapR1.setRotationPoint(0.0F, 0.0F, 0.0F);
@@ -135,7 +146,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
         this.ShoulderL = new ModelRenderer(this, 16, 45);
         this.ShoulderL.mirror = true;
         this.ShoulderL.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderL.addBox(-1.5F, -2.5F, -2.5F, 5, 5, 5, 0.0F);
+        this.ShoulderL.addBox(-1.5F, -2.5F, -2.5F, 5, 5, 5, 0.03F);
 
         this.LegpanelL5 = new ModelRenderer(this, 76, 42);
         this.LegpanelL5.mirror = true;
@@ -159,7 +170,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.ShoulderR5 = new ModelRenderer(this, 0, 38);
         this.ShoulderR5.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderR5.addBox(-3.299999952316284F, -2.0F, 3.0F, 1, 6, 1, 0.0F);
+        this.ShoulderR5.addBox(-3.299999952316284F, -2.0F, 3.0F, 1, 6, 1, 0.07F);
         this.setRotation(ShoulderR5, 0.0F, -0.0F, 0.6457718014717102F);
 
         this.BackpanelL3 = new ModelRenderer(this, 84, 3);
@@ -169,7 +180,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.Helmet = new ModelRenderer(this, 48, 0);
         this.Helmet.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.Helmet.addBox(-4.5F, -5.0F, -4.5F, 9, 5, 9, 0.0F);
+        this.Helmet.addBox(-4.5F, -5.0F, -4.5F, 9, 5, 9, 0.03F);
 
         this.GauntletstrapL1 = new ModelRenderer(this, 84, 58);
         this.GauntletstrapL1.setRotationPoint(0.0F, 0.0F, 0.0F);
@@ -178,16 +189,16 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
         this.clothchestL = new ModelRenderer(this, 108, 38);
         this.clothchestL.mirror = true;
         this.clothchestL.setRotationPoint(2.0F, 12.0F, 0.0F);
-        this.clothchestL.addBox(0.10000000149011612F, -11.5F, -3.5F, 2, 8, 1, 0.0F);
+        this.clothchestL.addBox(0.10000000149011612F, -11.5F, -3.5F, 2, 8, 1, 0.07F);
 
         this.ShoulderR1 = new ModelRenderer(this, 0, 39);
         this.ShoulderR1.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderR1.addBox(-4.300000190734863F, -2.0F, -3.0F, 1, 5, 6, 0.0F);
+        this.ShoulderR1.addBox(-4.300000190734863F, -2.0F, -3.0F, 1, 5, 6, 0.05F);
         this.setRotation(ShoulderR1, 0.0F, -0.0F, 0.6457718014717102F);
 
         this.MbeltR = new ModelRenderer(this, 16, 36);
         this.MbeltR.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.MbeltR.addBox(-5.0F, 8.0F, -3.0F, 1, 3, 6, 0.0F);
+        this.MbeltR.addBox(-5.0F, 8.0F, -3.0F, 1, 3, 6, 0.05F);
 
         this.LegpanelR6 = new ModelRenderer(this, 82, 38);
         this.LegpanelR6.setRotationPoint(0.0F, 0.0F, 0.0F);
@@ -196,7 +207,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.Chestthing = new ModelRenderer(this, 56, 50);
         this.Chestthing.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.Chestthing.addBox(-2.5F, 1.0F, -4.0F, 5, 7, 1, 0.0F);
+        this.Chestthing.addBox(-2.5F, 1.0F, -4.0F, 5, 7, 1, 0.05F);
 
         this.BackpanelR4 = new ModelRenderer(this, 102, 1);
         this.BackpanelR4.setRotationPoint(0.0F, 0.0F, 0.0F);
@@ -205,16 +216,16 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.ShoulderR4 = new ModelRenderer(this, 0, 38);
         this.ShoulderR4.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderR4.addBox(-3.299999952316284F, -2.0F, -4.0F, 1, 6, 1, 0.0F);
+        this.ShoulderR4.addBox(-3.299999952316284F, -2.0F, -4.0F, 1, 6, 1, 0.07F);
         this.setRotation(ShoulderR4, 0.0F, -0.0F, 0.6457718014717102F);
 
         this.clothchestR = new ModelRenderer(this, 108, 38);
         this.clothchestR.setRotationPoint(2.0F, 12.0F, 0.0F);
-        this.clothchestR.addBox(-6.099999904632568F, -11.5F, -3.5F, 2, 8, 1, 0.0F);
+        this.clothchestR.addBox(-6.099999904632568F, -11.5F, -3.5F, 2, 8, 1, 0.07F);
 
         this.ShoulderR3 = new ModelRenderer(this, 0, 50);
         this.ShoulderR3.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderR3.addBox(-3.299999952316284F, 3.0F, -3.0F, 1, 2, 6, 0.0F);
+        this.ShoulderR3.addBox(-3.299999952316284F, 3.0F, -3.0F, 1, 2, 6, 0.05F);
         this.setRotation(ShoulderR3, 0.0F, -0.0F, 0.6457718014717102F);
 
         this.LegpanelR4 = new ModelRenderer(this, 76, 38);
@@ -224,12 +235,12 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.ShoulderL1 = new ModelRenderer(this, 0, 39);
         this.ShoulderL1.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderL1.addBox(3.299999952316284F, -2.0F, -3.0F, 1, 5, 6, 0.0F);
+        this.ShoulderL1.addBox(3.299999952316284F, -2.0F, -3.0F, 1, 5, 6, 0.05F);
         this.setRotation(ShoulderL1, 0.0F, -0.0F, -0.6457718014717102F);
 
         this.BeltR = new ModelRenderer(this, 16, 36);
         this.BeltR.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.BeltR.addBox(-5.0F, 4.0F, -3.0F, 1, 3, 6, 0.0F);
+        this.BeltR.addBox(-5.0F, 4.0F, -3.0F, 1, 3, 6, 0.05F);
 
         this.GauntletstrapR2 = new ModelRenderer(this, 84, 58);
         this.GauntletstrapR2.setRotationPoint(0.0F, 0.0F, 0.0F);
@@ -243,7 +254,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.Backplate = new ModelRenderer(this, 38, 46);
         this.Backplate.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.Backplate.addBox(-4.0F, 1.0F, 2.0F, 8, 11, 1, 0.0F);
+        this.Backplate.addBox(-4.0F, 1.0F, 2.0F, 8, 11, 1, 0.03F);
 
         this.BackpanelL4 = new ModelRenderer(this, 102, 1);
         this.BackpanelL4.setRotationPoint(0.0F, 0.0F, 0.0F);
@@ -262,7 +273,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.ShoulderL4 = new ModelRenderer(this, 0, 38);
         this.ShoulderL4.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderL4.addBox(2.299999952316284F, -2.0F, -4.0F, 1, 6, 1, 0.0F);
+        this.ShoulderL4.addBox(2.299999952316284F, -2.0F, -4.0F, 1, 6, 1, 0.07F);
         this.setRotation(ShoulderL4, 0.0F, -0.0F, -0.6457718014717102F);
 
         this.LegpanelL6 = new ModelRenderer(this, 82, 38);
@@ -273,25 +284,25 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
         this.ShoulderR2 = new ModelRenderer(this, 0, 58);
         this.ShoulderR2.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderR2.addBox(-4.300000190734863F, 3.0F, -2.5F, 1, 1, 5, 0.0F);
+        this.ShoulderR2.addBox(-4.300000190734863F, 3.0F, -2.5F, 1, 1, 5, 0.07F);
         this.setRotation(ShoulderR2, 0.0F, -0.0F, 0.6457718014717102F);
 
         this.ShoulderL5 = new ModelRenderer(this, 0, 38);
         this.ShoulderL5.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.ShoulderL5.addBox(2.299999952316284F, -2.0F, 3.0F, 1, 6, 1, 0.0F);
+        this.ShoulderL5.addBox(2.299999952316284F, -2.0F, 3.0F, 1, 6, 1, 0.07F);
         this.setRotation(ShoulderL5, 0.0F, -0.0F, -0.6457718014717102F);
 
         this.BeltL = new ModelRenderer(this, 16, 36);
         this.BeltL.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.BeltL.addBox(4.0F, 4.0F, -3.0F, 1, 3, 6, 0.0F);
+        this.BeltL.addBox(4.0F, 4.0F, -3.0F, 1, 3, 6, 0.05F);
 
         this.Helmet2 = new ModelRenderer(this, 0, 13);
         this.Helmet2.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.Helmet2.addBox(-4.5F, -9.0F, -4.5F, 9, 3, 9, 0.0F);
+        this.Helmet2.addBox(-4.5F, -9.0F, -4.5F, 9, 3, 9, 0.03F);
 
         this.MbeltL = new ModelRenderer(this, 16, 36);
         this.MbeltL.setRotationPoint(0.0F, 0.0F, 0.0F);
-        this.MbeltL.addBox(4.0F, 8.0F, -3.0F, 1, 3, 6, 0.0F);
+        this.MbeltL.addBox(4.0F, 8.0F, -3.0F, 1, 3, 6, 0.05F);
 
         this.LegpanelL4 = new ModelRenderer(this, 76, 38);
         this.LegpanelL4.mirror = true;
@@ -368,6 +379,76 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
         this.ClothBackL3.setTextureSize(128, 64);
         setRotation(this.ClothBackL3, 0.2268928F, 0.0F, 0.0F);
 
+        ModelRenderer FrontclothR1Left = new ModelRenderer(this, 108, 38);
+        FrontclothR1Left.addBox(0.0F, 0.0F, 0.0F, 3, 8, 1);
+        FrontclothR1Left.setRotationPoint(-3.0F, 11.0F, -2.9F);
+        FrontclothR1Left.setTextureSize(128, 64);
+        setRotation(FrontclothR1Left, -0.1047198F, 0.0F, 0.0F);
+
+        ModelRenderer FrontclothR2Left = new ModelRenderer(this, 108, 47);
+        FrontclothR2Left.addBox(0.0F, 7.5F, 1.7F, 3, 3, 1);
+        FrontclothR2Left.setRotationPoint(-3.0F, 11.0F, -2.9F);
+        FrontclothR2Left.setTextureSize(128, 64);
+        setRotation(FrontclothR2Left, -0.3316126F, 0.0F, 0.0F);
+
+        ModelRenderer FrontclothL1Left = new ModelRenderer(this, 108, 38);
+        FrontclothL1Left.mirror = true;
+        FrontclothL1Left.addBox(0.0F, 0.0F, 0.0F, 3, 8, 1);
+        FrontclothL1Left.setRotationPoint(0.0F, 11.0F, -2.9F);
+        FrontclothL1Left.setTextureSize(128, 64);
+        setRotation(FrontclothL1Left, -0.1047198F, 0.0F, 0.0F);
+
+        ModelRenderer FrontclothL2Left = new ModelRenderer(this, 108, 47);
+        FrontclothL2Left.mirror = true;
+        FrontclothL2Left.addBox(0.0F, 7.5F, 1.7F, 3, 3, 1);
+        FrontclothL2Left.setRotationPoint(0.0F, 11.0F, -2.9F);
+        FrontclothL2Left.setTextureSize(128, 64);
+        setRotation(FrontclothL2Left, -0.3316126F, 0.0F, 0.0F);
+
+        ModelRenderer ClothBackR1Left = new ModelRenderer(this, 118, 16);
+        ClothBackR1Left.mirror = true;
+        ClothBackR1Left.addBox(0.0F, 0.0F, 0.0F, 4, 8, 1);
+        ClothBackR1Left.setRotationPoint(-4.0F, 11.5F, 2.9F);
+        ClothBackR1Left.setTextureSize(128, 64);
+        setRotation(ClothBackR1Left, 0.1047198F, 0.0F, 0.0F);
+
+        ModelRenderer ClothBackR2Left = new ModelRenderer(this, 123, 9);
+        ClothBackR2Left.addBox(0.0F, 7.8F, -0.9F, 1, 2, 1);
+        ClothBackR2Left.setRotationPoint(-4.0F, 11.5F, 2.9F);
+        ClothBackR2Left.setTextureSize(128, 64);
+        setRotation(ClothBackR2Left, 0.2268928F, 0.0F, 0.0F);
+
+        ModelRenderer ClothBackR3Left = new ModelRenderer(this, 120, 12);
+        ClothBackR3Left.mirror = true;
+        ClothBackR3Left.addBox(1.0F, 7.8F, -0.9F, 3, 3, 1);
+        ClothBackR3Left.setRotationPoint(-4.0F, 11.5F, 2.9F);
+        ClothBackR3Left.setTextureSize(128, 64);
+        setRotation(ClothBackR3Left, 0.2268928F, 0.0F, 0.0F);
+
+        ModelRenderer ClothBackL1Left = new ModelRenderer(this, 118, 16);
+        ClothBackL1Left.addBox(0.0F, 0.0F, 0.0F, 4, 8, 1);
+        ClothBackL1Left.setRotationPoint(0.0F, 11.5F, 2.9F);
+        ClothBackL1Left.setTextureSize(128, 64);
+        setRotation(ClothBackL1Left, 0.1047198F, 0.0F, 0.0F);
+
+        ModelRenderer ClothBackL2Left = new ModelRenderer(this, 123, 9);
+        ClothBackL2Left.mirror = true;
+        ClothBackL2Left.addBox(3.0F, 7.8F, -0.9F, 1, 2, 1);
+        ClothBackL2Left.setRotationPoint(0.0F, 11.5F, 2.9F);
+        ClothBackL2Left.setTextureSize(128, 64);
+        setRotation(ClothBackL2Left, 0.2268928F, 0.0F, 0.0F);
+
+        ModelRenderer ClothBackL3Left = new ModelRenderer(this, 120, 12);
+        ClothBackL3Left.addBox(0.0F, 7.8F, -0.9F, 3, 3, 1);
+        ClothBackL3Left.setRotationPoint(0.0F, 11.5F, 2.9F);
+        ClothBackL3Left.setTextureSize(128, 64);
+        setRotation(ClothBackL3Left, 0.2268928F, 0.0F, 0.0F);
+
+        this.rightFrontCloth = new ModelRenderer[] { FrontclothR1, FrontclothR2, FrontclothL1, FrontclothL2 };
+        this.rightBackCloth = new ModelRenderer[] { ClothBackR1, ClothBackR2, ClothBackR3, ClothBackL1, ClothBackL2, ClothBackL3 };
+        this.leftFrontCloth = new ModelRenderer[] { FrontclothR1Left, FrontclothR2Left, FrontclothL1Left, FrontclothL2Left };
+        this.leftBackCloth = new ModelRenderer[] { ClothBackR1Left, ClothBackR2Left, ClothBackR3Left, ClothBackL1Left, ClothBackL2Left, ClothBackL3Left };
+
         this.bipedHeadwear.cubeList.clear();
         this.bipedHead.cubeList.clear();
         this.bipedHead.addChild(this.Helmet);
@@ -377,11 +458,6 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
         this.bipedBody.cubeList.clear();
         this.bipedRightLeg.cubeList.clear();
         this.bipedLeftLeg.cubeList.clear();
-
-        this.bipedBody.addChild(this.Mbelt);
-        this.bipedBody.addChild(this.MbeltL);
-        this.bipedBody.addChild(this.MbeltR);
-        this.bipedBody.addChild(this.MbeltB);
 
         if (modelSize >= 1.0F) {
             this.bipedBody.addChild(this.Quiver);
@@ -393,18 +469,10 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
             this.bipedBody.addChild(this.BeltL);
             this.bipedBody.addChild(this.BeltR);
         } else {
-            this.bipedBody.addChild(this.FrontclothR1);
-            this.bipedBody.addChild(this.FrontclothR2);
-            this.bipedBody.addChild(this.FrontclothL1);
-            this.bipedBody.addChild(this.FrontclothL2);
-
-            this.bipedBody.addChild(this.ClothBackR1);
-            this.bipedBody.addChild(this.ClothBackR2);
-            this.bipedBody.addChild(this.ClothBackR3);
-
-            this.bipedBody.addChild(this.ClothBackL1);
-            this.bipedBody.addChild(this.ClothBackL2);
-            this.bipedBody.addChild(this.ClothBackL3);
+            this.bipedBody.addChild(this.Mbelt);
+            this.bipedBody.addChild(this.MbeltL);
+            this.bipedBody.addChild(this.MbeltR);
+            this.bipedBody.addChild(this.MbeltB);
         }
 
         this.bipedRightArm.cubeList.clear();
@@ -429,15 +497,46 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
         this.bipedLeftArm.addChild(this.GauntletstrapL1);
         this.bipedLeftArm.addChild(this.GauntletstrapL2);
 
-        this.bipedRightLeg.addChild(this.BackpanelR1);
-        this.bipedRightLeg.addChild(this.BackpanelR2);
-        this.bipedRightLeg.addChild(this.BackpanelR3);
-        this.bipedRightLeg.addChild(this.BackpanelR4);
+        if (reparentCloth) {
+            attachCloth(rightFrontCloth, bipedRightLeg);
+            attachCloth(rightBackCloth, bipedRightLeg);
+            attachCloth(leftFrontCloth, bipedLeftLeg);
+            attachCloth(leftBackCloth, bipedLeftLeg);
 
-        this.bipedLeftLeg.addChild(this.BackpanelL1);
-        this.bipedLeftLeg.addChild(this.BackpanelL2);
-        this.bipedLeftLeg.addChild(this.BackpanelL3);
-        this.bipedLeftLeg.addChild(this.BackpanelL4);
+            this.bipedRightLeg.addChild(this.BackpanelR1);
+            this.bipedRightLeg.addChild(this.BackpanelR2);
+            this.bipedRightLeg.addChild(this.BackpanelR3);
+            this.bipedRightLeg.addChild(this.BackpanelR4);
+
+            this.bipedLeftLeg.addChild(this.BackpanelL1);
+            this.bipedLeftLeg.addChild(this.BackpanelL2);
+            this.bipedLeftLeg.addChild(this.BackpanelL3);
+            this.bipedLeftLeg.addChild(this.BackpanelL4);
+        }
+    }
+
+    private void attachCloth(ModelRenderer[] cloth, ModelRenderer leg) {
+        for (ModelRenderer panel : cloth) {
+            panel.setRotationPoint(panel.rotationPointX - leg.rotationPointX, panel.rotationPointY - leg.rotationPointY, panel.rotationPointZ - leg.rotationPointZ);
+            leg.addChild(panel);
+        }
+    }
+
+    private void updateCloth(ModelRenderer[] cloth, boolean hidden) {
+        for (ModelRenderer panel : cloth) {
+            panel.isHidden = hidden;
+        }
+    }
+
+    private void updateClothVisibility() {
+        if (!reparentCloth) {
+            return;
+        }
+        boolean rightLegBackFurther = bipedRightLeg.rotateAngleX > bipedLeftLeg.rotateAngleX;
+        updateCloth(rightFrontCloth, rightLegBackFurther);
+        updateCloth(leftFrontCloth, !rightLegBackFurther);
+        updateCloth(rightBackCloth, !rightLegBackFurther);
+        updateCloth(leftBackCloth, rightLegBackFurther);
     }
 
     private void setRotation(ModelRenderer model, float x, float y, float z) {
@@ -448,6 +547,20 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
 
     @Override
     public void setRotationAngles(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scaleFactor, Entity entity) {
+        if (entity instanceof EntityCultistArcher) {
+            archerModel.setModelAttributes(this);
+            archerModel.setLivingAnimations((EntityLivingBase) entity, limbSwing, limbSwingAmount, Minecraft.getMinecraft().getRenderPartialTicks());
+            archerModel.setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor, entity);
+            copyModelAngles(archerModel.bipedHead, this.bipedHead);
+            copyModelAngles(archerModel.bipedHeadwear, this.bipedHeadwear);
+            copyModelAngles(archerModel.bipedBody, this.bipedBody);
+            copyModelAngles(archerModel.bipedRightArm, this.bipedRightArm);
+            copyModelAngles(archerModel.bipedLeftArm, this.bipedLeftArm);
+            copyModelAngles(archerModel.bipedRightLeg, this.bipedRightLeg);
+            copyModelAngles(archerModel.bipedLeftLeg, this.bipedLeftLeg);
+            return;
+        }
+
         if (entity instanceof EntityLivingBase) {
             if (entity instanceof EntityArmorStand) {
                 EntityArmorStand stand = (EntityArmorStand) entity;
@@ -492,16 +605,7 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
     public void render(@NotNull Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale) {
         setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, entity);
         GlStateManager.pushMatrix();
-
-        float a = MathHelper.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
-        float b = MathHelper.cos(limbSwing * 0.6662F + 3.1415927F) * 1.4F * limbSwingAmount;
-        float c = Math.min(a, b);
-
-        this.FrontclothR1.rotateAngleX = (this.FrontclothL1.rotateAngleX = c - 0.1047198F);
-        this.FrontclothR2.rotateAngleX = (this.FrontclothL2.rotateAngleX = c - 0.3316126F);
-
-        this.ClothBackR1.rotateAngleX = (this.ClothBackL1.rotateAngleX = -c + 0.1047198F);
-        this.ClothBackR2.rotateAngleX = (this.ClothBackL2.rotateAngleX = this.ClothBackR3.rotateAngleX = this.ClothBackL3.rotateAngleX = -c + 0.2268928F);
+        updateClothVisibility();
 
         if (isChild) {
             GlStateManager.scale(0.75F, 0.75F, 0.75F);
@@ -519,15 +623,14 @@ public class ModelCultistArcherArmor extends ModelCustomArmor {
             bipedHeadwear.render(scale);
             GlStateManager.popMatrix();
         } else {
-            GlStateManager.scale(1.01F, 1.01F, 1.01F);
             bipedHead.render(scale);
-            GlStateManager.popMatrix();
             bipedBody.render(scale);
             bipedRightArm.render(scale);
             bipedLeftArm.render(scale);
             bipedRightLeg.render(scale);
             bipedLeftLeg.render(scale);
             bipedHeadwear.render(scale);
+            GlStateManager.popMatrix();
         }
     }
 }
