@@ -5,7 +5,6 @@ import mod.icarus.crimsonrevelations.block.BlockManaPod;
 import mod.icarus.crimsonrevelations.client.renderer.tile.TileEtherealBloomTESR;
 import mod.icarus.crimsonrevelations.client.renderer.tile.TileManaPodTESR;
 import mod.icarus.crimsonrevelations.config.ConfigHandlerNCR;
-import mod.icarus.crimsonrevelations.recipe.crafting.DyeableItemRecipe;
 import mod.icarus.crimsonrevelations.tile.TileEtherealBloom;
 import mod.icarus.crimsonrevelations.tile.TileManaPod;
 import net.minecraft.block.Block;
@@ -113,7 +112,6 @@ public class RegistrarNCR {
                 ThaumcraftApiHelper.makeCrystal(Aspect.SENSES)).setRegistryName(NewCrimsonRevelations.MODID, "knowledge_scribing_tools_refill"));
         registry.register(new ShapelessOreRecipe(new ResourceLocation(Thaumcraft.MODID, "inkwell"), ModItemsNCR.SANITATION_SCRIBING_TOOLS, new ItemStack(ModItemsNCR.SANITATION_SCRIBING_TOOLS, 1, OreDictionary.WILDCARD_VALUE),
                 ThaumcraftApiHelper.makeCrystal(Aspect.MIND)).setRegistryName(NewCrimsonRevelations.MODID, "sanitation_scribing_tools_refill"));
-        registry.register(new DyeableItemRecipe().setRegistryName(new ResourceLocation(NewCrimsonRevelations.MODID, "dyeable_item")));
     }
 
     // Gets biomes from selected entity.

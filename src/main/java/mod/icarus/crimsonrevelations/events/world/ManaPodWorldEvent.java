@@ -4,7 +4,6 @@ import mod.icarus.crimsonrevelations.NewCrimsonRevelations;
 import mod.icarus.crimsonrevelations.block.BlockManaPod;
 import mod.icarus.crimsonrevelations.config.ConfigHandlerNCR;
 import mod.icarus.crimsonrevelations.world.WorldGenManaPods;
-import mod.icarus.crimsonrevelations.world.biome.BiomeTaintedWasteland;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
@@ -17,7 +16,7 @@ import thaumcraft.common.world.biomes.BiomeGenMagicalForest;
 public class ManaPodWorldEvent {
     @SubscribeEvent
     public static void onDecorateBiome(DecorateBiomeEvent event) {
-        if (event.getWorld().getBiome(event.getPos()) instanceof BiomeGenMagicalForest || event.getWorld().getBiome(event.getPos()) instanceof BiomeTaintedWasteland) {
+        if (event.getWorld().getBiome(event.getPos()) instanceof BiomeGenMagicalForest) {
             WorldGenManaPods worldGenManaPods = new WorldGenManaPods();
 
             for (int k = 0; k < ConfigHandlerNCR.mana_beans.generationFrequency; k++) {
