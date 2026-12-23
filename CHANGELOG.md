@@ -10,7 +10,7 @@
 - Fixed Thaumaturge Tower not spawning its unique villager.
 - Fixed z-fighting on Cultist Archer armor.
 ### Removed
-- Completely removed all eldritch related structures, these have all been moved to an upcoming addon.
+- Completely removed all eldritch related structures, these have all been moved to [Return to the Outer Lands](https://www.curseforge.com/minecraft/mc-mods/return-to-the-outer-lands).
 - Completely removed portal particles, they will be moved to ThaumicAPI.
 - Removed Lesser Crimson Portal loot table, this is now moved to ThaumicTweaker.
 - Removed modified Lesser Crimson Portal experience.
