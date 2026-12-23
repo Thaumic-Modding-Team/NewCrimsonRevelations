@@ -25,9 +25,6 @@ import thaumcraft.api.aspects.AspectList;
 
 @EventBusSubscriber(modid = NewCrimsonRevelations.MODID)
 public class ModLootTablesNCR {
-    // Loot Tables
-    public static final ResourceLocation LESSER_CULTIST_PORTAL = new ResourceLocation(NewCrimsonRevelations.MODID, ("entities/lesser_cultist_portal"));
-
     // Boss Loot Tables
     public static final ResourceLocation OVERGROWN_TAINTACLE = new ResourceLocation(NewCrimsonRevelations.MODID, ("entities/boss/overgrown_taintacle"));
 
