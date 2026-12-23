@@ -12,15 +12,12 @@ import net.minecraftforge.fml.common.Loader;
 import thaumcraft.common.entities.monster.cult.EntityCultist;
 import thaumcraft.common.entities.monster.cult.EntityCultistCleric;
 import thaumcraft.common.entities.monster.cult.EntityCultistKnight;
-import thaumcraft.common.entities.monster.cult.EntityCultistPortalLesser;
 
 public class JERIntegration {
     public static void init() {
         IJERAPI jerApi = JERAPI.getInstance();
         IMobRegistry jerMobRegistry = jerApi.getMobRegistry();
         World jerWorld = jerApi.getWorld();
-
-        jerMobRegistry.register(new EntityCultistPortalLesser(jerWorld), LightLevel.any, 40, ModLootTablesNCR.LESSER_CULTIST_PORTAL);
 
         // These are already added by Just Enough Magiculture, so they'll immediately be turned off when detected
         if (!Loader.isModLoaded("justenoughmagiculture")) {

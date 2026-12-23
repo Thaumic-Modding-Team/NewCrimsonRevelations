@@ -6,7 +6,6 @@
   "mixins": [
     "EntityCultistClericMixin",
     "EntityCultistKnightMixin",
-    "EntityCultistPortalLesserMixin",
     "EntityInhabitedZombieMixin"
   ],
   "client": [],
