@@ -1,5 +1,7 @@
 # New Crimson Revelations Changelog
 ## 1.6.1
+### Update Notes
+The minimum version of ThaumicAPI required to run this mod is now [1.4.1](https://www.curseforge.com/minecraft/mc-mods/thaumicapi/files/10506370).
 ### Changed
 - Updated Thaumaturge Tower structure to resemble how it looked originally.
 - Portal spawning additions are now handled by ThaumicAPI.
