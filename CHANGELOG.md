@@ -13,7 +13,7 @@ The minimum version of ThaumicAPI required to run this mod is now [1.4.1](https:
 - Fixed z-fighting on Cultist Archer armor.
 ### Removed
 - Completely removed all eldritch related structures, these have all been moved to [Return to the Outer Lands](https://www.curseforge.com/minecraft/mc-mods/return-to-the-outer-lands).
-- Completely removed portal particles, they will be moved to ThaumicAPI.
+- Completely removed portal particles, they are now moved to ThaumicTweaker.
 - Removed Lesser Crimson Portal loot table, this is now moved to ThaumicTweaker.
 - Removed modified Lesser Crimson Portal experience.
 ---
